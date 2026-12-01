@@ -141,6 +141,27 @@ public class Vector {
         return v.getNorm();
     }
 
+    public Vector sort() {
+        Vector v = new Vector(this);
+        double temp;
+        boolean swapped = true;
+
+
+        while (swapped) {
+            swapped = false;
+            for (int i = 2; i <= v.dimension(); i++) {
+                if (v.get(i) > v.get(i-1)) {
+                    temp = v.get(i);
+                    v.set(i, v.get(i-1));
+                    v.set(i-1, temp);
+                    swapped = true;
+                }
+            }
+        }
+
+        return v;
+    }
+
     // --------------- Override --------------
     @Override
     public String toString() {
